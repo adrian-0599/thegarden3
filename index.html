@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -14,7 +14,7 @@
         body {
             background-color: var(--bg-color);
             color: var(--text-color);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -134,6 +134,7 @@
             reader.readAsDataURL(file);
         });
 
+        // 核心Canvas绘图逻辑（已修复手机端字体不兼容崩溃的问题）
         function generatePoster(userImg) {
             const canvas = document.createElement('canvas');
             const ctx = canvas.getContext('2d');
@@ -170,20 +171,32 @@
                 ctx.fillStyle = "#FFFFFF";
                 ctx.textAlign = "center";
                 
-                ctx.font = "bold 64px 'Times New Roman', serif";
+                // 修复：改用系统自带的通用型Serif和Sans-serif字体，防止Canvas崩溃
+                ctx.font = "bold 64px serif";
                 ctx.fillText("T h e   G a r d e n", canvas.width / 2, 1450);
 
                 ctx.fillStyle = "#A0AEC0";
-                ctx.font = "32px 'PingFang SC', sans-serif";
+                ctx.font = "32px sans-serif";
                 ctx.fillText("—— 在 沉 浸 式 绿 洲 中，记 录 瞬 间 ——", canvas.width / 2, 1530);
 
                 ctx.fillStyle = "#4ADE80";
                 ctx.textAlign = "left";
-                ctx.font = "30px 'PingFang SC', sans-serif";
+                ctx.font = "30px sans-serif";
                 ctx.fillText("✦ 表格调研与纪念图保存已就绪", borderPadding, 1720);
                 
                 ctx.fillStyle = "#718096";
                 ctx.fillText("✦ 支持前后摄像头切换与智能图画识别", borderPadding, 1780);
+
+                const qrSize = 140;
+                const qrX = canvas.width - borderPadding - qrSize;
+                const qrY = 1660;
+                ctx.fillStyle = "#FFFFFF";
+                ctx.fillRect(qrX, qrY, qrSize, qrSize);
+                
+                ctx.fillStyle = "#0f1a14";
+                ctx.fillRect(qrX + 15, qrY + 15, qrSize - 30, qrSize - 30);
+                ctx.fillStyle = "#FFFFFF";
+                ctx.fillRect(qrX + 35, qrY + 35, qrSize - 70, qrSize - 70);
 
                 finalPoster.src = canvas.toDataURL('image/jpeg', 0.9);
                 loadingBox.style.display = 'none';
